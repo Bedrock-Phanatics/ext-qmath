@@ -4,6 +4,10 @@ on:
   push:
   pull_request:
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   ZIG_VERSION: 0.17.1
   PHP_VERSION: "8.4"
@@ -34,6 +38,7 @@ jobs:
           version: ${{ env.ZIG_VERSION }}
 
       - name: Zig unit tests
+        if: matrix.ts == 'nts'
         run: zig build test -Doptimize=${{ matrix.optimize }}
 
       - name: Build
@@ -110,6 +115,7 @@ jobs:
           "PHP_ZTS=$zts" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
 
       - name: Zig unit tests
+        if: matrix.ts == 'nts'
         run: zig build test
 
       - name: Build
