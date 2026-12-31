@@ -4,6 +4,7 @@ const std = @import("std");
 const rt = @import("rt.zig");
 const phpz = rt.phpz;
 const c = rt.c;
+const ListBuilder = phpz.zend.Array.ListBuilder;
 const core = rt.core;
 const noise = core.noise;
 const Ctx = rt.Ctx;
@@ -62,7 +63,7 @@ pub const Simplex = struct {
         return (if (n) try self.normalizable() else try self.get()).noise3D(x, y, z, n);
     }
 
-    pub fn getFastNoise1D(self: *Simplex, ctx: Ctx, x_size: i64, rate: i64, x: i64, y: i64, z: i64) Error!void {
+    pub fn getFastNoise1D(self: *Simplex, x_size: i64, rate: i64, x: i64, y: i64, z: i64) Error!*phpz.zend.Array {
         if (rate == 0) return invalid("samplingRate cannot be 0");
         if (x_size < 0 or rate < 0) return rt.valueError("xSize and samplingRate must not be negative", .{});
         if (x_size >= noise.max_samples) return rt.valueError("Sample grid is too large", .{});
@@ -71,12 +72,12 @@ pub const Simplex = struct {
         const buf = rt.allocator.alloc(f64, n) catch return rt.oom();
         defer rt.allocator.free(buf);
         noise.fastNoise1D(try self.get(), buf, x_size, rate, x, y, z);
-        const out = rt.ret(ctx);
-        rt.newArray(out, @intCast(n));
-        for (buf) |v| appendDouble(out, v);
+        var samples = ListBuilder.init(@intCast(n));
+        for (buf) |v| samples.appendAssumeCapacity(.float, v);
+        return samples.finish();
     }
 
-    pub fn getFastNoise2D(self: *Simplex, ctx: Ctx, x_size: i64, z_size: i64, rate: i64, x: i64, y: i64, z: i64) Error!void {
+    pub fn getFastNoise2D(self: *Simplex, x_size: i64, z_size: i64, rate: i64, x: i64, y: i64, z: i64) Error!*phpz.zend.Array {
         try sampling(x_size, rate, "xSize");
         try sampling(z_size, rate, "zSize");
         const xs: usize = @intCast(x_size + 1);
@@ -87,16 +88,16 @@ pub const Simplex = struct {
         const set = rt.allocator.alloc(bool, xs * zs) catch return rt.oom();
         defer rt.allocator.free(set);
         noise.fastNoise2D(try self.get(), buf, set, x_size, z_size, rate, x, y, z);
-        const out = rt.ret(ctx);
-        rt.newArray(out, @intCast(xs));
+        var rows = ListBuilder.init(@intCast(xs));
         for (0..xs) |i| {
-            var row: c.zval = undefined;
-            rt.newArray(&row, @intCast(zs));
+            var row = ListBuilder.init(@intCast(zs));
             for (0..zs) |k| {
-                if (set[i * zs + k]) appendDouble(&row, buf[i * zs + k]) else appendNull(&row);
+                const index = i * zs + k;
+                if (set[index]) row.appendAssumeCapacity(.float, buf[index]) else row.appendAssumeCapacity(.null, {});
             }
-            _ = c.zend_hash_next_index_insert(out.value.arr, &row);
+            rows.appendAssumeCapacity(.array, row.finish());
         }
+        return rows.finish();
     }
 
     fn grid(x_size: i64, y_size: i64, z_size: i64, xr: i64, yr: i64, zr: i64, x: i64, y: i64, z: i64) Error!noise.Sampling3D {
@@ -108,35 +109,31 @@ pub const Simplex = struct {
         return g;
     }
 
-    pub fn getFastNoise3D(self: *Simplex, ctx: Ctx, x_size: i64, y_size: i64, z_size: i64, xr: i64, yr: i64, zr: i64, x: i64, y: i64, z: i64) Error!void {
+    pub fn getFastNoise3D(self: *Simplex, x_size: i64, y_size: i64, z_size: i64, xr: i64, yr: i64, zr: i64, x: i64, y: i64, z: i64) Error!*phpz.zend.Array {
         const g = try grid(x_size, y_size, z_size, xr, yr, zr, x, y, z);
         const buf = rt.allocator.alloc(f64, g.len()) catch return rt.oom();
         defer rt.allocator.free(buf);
         const set = rt.allocator.alloc(bool, g.len()) catch return rt.oom();
         defer rt.allocator.free(set);
         noise.fastNoise3D(try self.normalizable(), buf, set, g);
-        const out = rt.ret(ctx);
         const xs: usize = @intCast(x_size + 1);
         const ys: usize = @intCast(y_size + 1);
         const zs: usize = @intCast(z_size + 1);
-        rt.newArray(out, @intCast(xs));
+        var planes = ListBuilder.init(@intCast(xs));
         var i: usize = 0;
         for (0..xs) |_| {
-            var plane: c.zval = undefined;
-            rt.newArray(&plane, @intCast(zs));
+            var plane = ListBuilder.init(@intCast(zs));
             for (0..zs) |_| {
-                var column: c.zval = undefined;
-                rt.newArray(&column, @intCast(ys));
+                var column = ListBuilder.init(@intCast(ys));
                 for (0..ys) |_| {
-                    var zv: c.zval = undefined;
-                    if (set[i]) rt.setDouble(&zv, buf[i]) else rt.setLong(&zv, 0);
-                    _ = c.zend_hash_next_index_insert(column.value.arr, &zv);
+                    if (set[i]) column.appendAssumeCapacity(.float, buf[i]) else column.appendAssumeCapacity(.int, 0);
                     i += 1;
                 }
-                _ = c.zend_hash_next_index_insert(plane.value.arr, &column);
+                plane.appendAssumeCapacity(.array, column.finish());
             }
-            _ = c.zend_hash_next_index_insert(out.value.arr, &plane);
+            planes.appendAssumeCapacity(.array, plane.finish());
         }
+        return planes.finish();
     }
 
     pub fn getFastNoise3DPacked(self: *Simplex, ctx: Ctx, x_size: i64, y_size: i64, z_size: i64, xr: i64, yr: i64, zr: i64, x: i64, y: i64, z: i64) Error!void {
@@ -161,18 +158,6 @@ fn sampling(size: i64, rate: i64, comptime name: []const u8) Error!void {
     if (size < 0) return rt.valueError(name ++ " must not be negative", .{});
     if (size >= noise.max_samples) return rt.valueError("Sample grid is too large", .{});
     if (@rem(size, rate) != 0) return invalid(name ++ " % samplingRate must return 0");
-}
-
-fn appendDouble(arr: *c.zval, v: f64) void {
-    var zv: c.zval = undefined;
-    rt.setDouble(&zv, v);
-    _ = c.zend_hash_next_index_insert(arr.value.arr, &zv);
-}
-
-fn appendNull(arr: *c.zval) void {
-    var zv: c.zval = undefined;
-    rt.setNull(&zv);
-    _ = c.zend_hash_next_index_insert(arr.value.arr, &zv);
 }
 
 /// Takes 256 entries (mirrored to 512) or all 512, as an int list or byte string.

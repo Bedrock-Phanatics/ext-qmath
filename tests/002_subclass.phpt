@@ -57,7 +57,7 @@ class Hooked extends Vector3 {
 }
 $h = new Hooked(1, 2, 3);
 var_dump($h->x, $h->add(0, 0, 0)->x, $h->distance(new Vector3(0, 2, 3)));
---EXPECT--
+--EXPECTF--
 Position(world=overworld,x=1,y=64,z=-3)
 Position(world=overworld,x=1,y=65,z=-3)
 Position
@@ -72,7 +72,7 @@ float(0.5)
 float(90)
 bool(true)
 2
-object(quark\math\Vector3)#6 (3) {
+object(quark\math\Vector3)#%d (3) {
   ["x"]=>
   int(1)
   ["y"]=>

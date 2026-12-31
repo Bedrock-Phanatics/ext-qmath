@@ -44,7 +44,7 @@ t(fn() => (new Vector3(0, 0, 0))->normalizeOrNull());
 t(fn() => [(new Vector3(2, 0, 0))->angle(new Vector3(0, 3, 0)), (new Vector3(1, 1, 0))->project(new Vector3(2, 0, 0))->x, (new Vector3(0, 10, 0))->moveTowards(new Vector3(0, 0, 0), 4)->y]);
 t(fn() => (new Vector3(5, -5, 0))->clamp(new Vector3(0, 0, 0), new Vector3(2, 2, 2)));
 t(fn() => [(new Vector3(1, 2, 3))->isFinite(), (new Vector3(INF, 2, 3))->isFinite()]);
---EXPECT--
+--EXPECTF--
 Error: Typed property quark\math\Vector3::$x must not be accessed before initialization
 Error: Typed property quark\math\Vector3::$x must not be accessed before initialization
 Error: Typed property quark\math\Vector3::$y must not be accessed before initialization
@@ -54,7 +54,7 @@ float(2)
 float(5)
 float(9.223372036854776E+18)
 float(9.223372036854776E+18)
-object(quark\math\Vector3)#4 (3) {
+object(quark\math\Vector3)#%d (3) {
   ["x"]=>
   int(-3)
   ["y"]=>
@@ -64,7 +64,7 @@ object(quark\math\Vector3)#4 (3) {
 }
 DivisionByZeroError: Division by zero
 ValueError: round(): Argument #3 ($mode) must be a valid rounding mode (RoundingMode::*)
-object(quark\math\Vector3)#4 (3) {
+object(quark\math\Vector3)#%d (3) {
   ["x"]=>
   float(1.3)
   ["y"]=>
@@ -72,7 +72,7 @@ object(quark\math\Vector3)#4 (3) {
   ["z"]=>
   float(-2.5)
 }
-object(quark\math\Vector3)#6 (3) {
+object(quark\math\Vector3)#%d (3) {
   ["x"]=>
   int(2)
   ["y"]=>
@@ -80,7 +80,7 @@ object(quark\math\Vector3)#6 (3) {
   ["z"]=>
   int(-3)
 }
-object(quark\math\Vector3)#4 (3) {
+object(quark\math\Vector3)#%d (3) {
   ["x"]=>
   int(1)
   ["y"]=>
@@ -89,7 +89,7 @@ object(quark\math\Vector3)#4 (3) {
   int(3)
 }
 TypeError: quark\math\Vector3::addVector(): Argument #1 ($v) must be of type quark\math\Vector3, stdClass given
-object(quark\math\Vector3)#6 (3) {
+object(quark\math\Vector3)#%d (3) {
   ["x"]=>
   int(1)
   ["y"]=>
@@ -97,7 +97,7 @@ object(quark\math\Vector3)#6 (3) {
   ["z"]=>
   int(3)
 }
-object(quark\math\Vector3)#4 (3) {
+object(quark\math\Vector3)#%d (3) {
   ["x"]=>
   float(2)
   ["y"]=>
@@ -114,7 +114,7 @@ array(3) {
   [2]=>
   float(6)
 }
-object(quark\math\Vector3)#9 (3) {
+object(quark\math\Vector3)#%d (3) {
   ["x"]=>
   float(2)
   ["y"]=>

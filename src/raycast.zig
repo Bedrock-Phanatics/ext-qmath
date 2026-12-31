@@ -326,5 +326,5 @@ fn registerHit(register_fn: anytype) *phpz.ClassEntry {
 }
 
 fn registerIterator(register_fn: anytype) *phpz.ClassEntry {
-    return register_fn(.{.builtin("Iterator")});
+    return register_fn(.{.internal("Iterator")});
 }

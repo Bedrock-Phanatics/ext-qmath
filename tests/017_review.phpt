@@ -71,7 +71,7 @@ $g->fill(0);
 t(fn() => quark\math\physics\ExplosionMath::traceRays($g, new Vector3(0, 0, 0), 46, 64, 8e-5));
 $noise = new quark\math\noise\Simplex(range(0, 255), 0.0, 0.0, 0.0, 1, 0.5, 1.0);
 t(fn() => count($noise->getFastNoise1D(1 << 21, 1, 0, 0, 0)));
---EXPECT--
+--EXPECTF--
 0-0.25 | 0-0.5 0.5-1 | 0
 0-0.25 | 0-0.5 0.5-1 | 1.125
 ValueError: Coordinates are outside the supported world range
@@ -88,7 +88,7 @@ ValueError: Start and end points must be finite and less than 1e154 apart
 ValueError: Start and end points must be finite and less than 1e154 apart
 pass 0: InvalidArgumentException
 pass 1: 0
-object(quark\math\Vector3)#4 (3) {
+object(quark\math\Vector3)#%d (3) {
   ["x"]=>
   int(1)
   ["y"]=>

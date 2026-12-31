@@ -36,7 +36,7 @@ t(fn() => Spatial::overlapping([new Hidden], AxisAlignedBB::one()));
 t(fn() => Spatial::overlapping([1], AxisAlignedBB::one()));
 t(fn() => Spatial::overlapping([new stdClass], AxisAlignedBB::one(), null, "missing"));
 --EXPECTF--
-object(quark\math\Vector3)#2 (3) {
+object(quark\math\Vector3)#%d (3) {
   ["x"]=>
   float(0.49)
   ["y"]=>
@@ -47,7 +47,7 @@ object(quark\math\Vector3)#2 (3) {
 float(0.116)
 float(0.11760000000000001)
 float(0.588)
-object(quark\math\Vector3)#2 (3) {
+object(quark\math\Vector3)#%d (3) {
   ["x"]=>
   float(0.4)
   ["y"]=>
@@ -59,7 +59,7 @@ NULL
 float(0.5)
 int(5)
 int(2)
-object(quark\math\Vector2)#2 (2) {
+object(quark\math\Vector2)#%d (2) {
   ["x"]=>
   float(-1)
   ["y"]=>
@@ -77,7 +77,7 @@ array(2) {
   [1]=>
   float(0)
 }
-object(quark\math\Vector3)#3 (3) {
+object(quark\math\Vector3)#%d (3) {
   ["x"]=>
   float(-0)
   ["y"]=>

@@ -64,7 +64,7 @@ pub inline fn props(o: ZObj) [*]c.zval {
 
 /// Data symbols need DLL import handling on Windows.
 pub inline fn phpCe(comptime symbol: []const u8) Ce {
-    return phpz.ClassEntry.builtin(symbol).ptr();
+    return phpz.ClassEntry.internal(symbol).ptr();
 }
 
 pub inline fn cePtr(entry: *phpz.ClassEntry) Ce {

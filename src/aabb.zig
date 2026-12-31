@@ -369,7 +369,7 @@ pub const RayTraceResult = struct {
 };
 
 fn registerStringable(register_fn: anytype) *phpz.ClassEntry {
-    return register_fn(.{.builtin("Stringable")});
+    return register_fn(.{.internal("Stringable")});
 }
 
 pub const AxisAlignedBBClass = phpz.Class("quark\\math\\AxisAlignedBB", AxisAlignedBB, .{ .register = registerStringable });

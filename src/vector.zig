@@ -660,7 +660,7 @@ pub const Vector2 = struct {
 };
 
 fn registerStringable(register_fn: anytype) *phpz.ClassEntry {
-    return register_fn(.{.builtin("Stringable")});
+    return register_fn(.{.internal("Stringable")});
 }
 
 pub const Vector2Class = phpz.Class("quark\\math\\Vector2", Vector2, .{ .register = registerStringable });

@@ -41,7 +41,7 @@ $out = Raycast::batchBlocks($r, $segments);
 var_dump(strlen($out), unpack("qface/qx/qy/qz/ehx/ehy/ehz", $out), unpack("qface", substr($out, 56))["face"]);
 t(fn() => Raycast::batchBlocks($r, "short"));
 var_dump(Raycast::batchBlocks($r, ""));
---EXPECT--
+--EXPECTF--
 string(29) "quark\math\collision\VoxelHit"
 bool(true)
 int(2)
@@ -57,9 +57,9 @@ bool(true)
 bool(false)
 bool(true)
 InvalidArgumentException: Start and end points are the same, giving a zero direction vector
-object(quark\math\collision\VoxelHit)#3 (6) {
+object(quark\math\collision\VoxelHit)#%d (6) {
   ["bb"]=>
-  object(quark\math\AxisAlignedBB)#6 (6) {
+  object(quark\math\AxisAlignedBB)#%d (6) {
     ["minX"]=>
     float(4)
     ["minY"]=>
@@ -76,7 +76,7 @@ object(quark\math\collision\VoxelHit)#3 (6) {
   ["hitFace"]=>
   int(4)
   ["hitVector"]=>
-  object(quark\math\Vector3)#10 (3) {
+  object(quark\math\Vector3)#%d (3) {
     ["x"]=>
     float(4)
     ["y"]=>

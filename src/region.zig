@@ -496,7 +496,7 @@ const Empty = struct {
 };
 
 fn registerException(register_fn: anytype) *phpz.ClassEntry {
-    return register_fn(.{.builtin("RuntimeException")});
+    return register_fn(.{.internal("RuntimeException")});
 }
 
 pub const CollisionDataExceptionClass = phpz.Class("quark\\math\\collision\\CollisionDataException", struct {}, .{ .register = registerException });

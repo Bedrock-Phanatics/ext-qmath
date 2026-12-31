@@ -32,7 +32,7 @@ var_dump($one->intersectsSegment(new Vector3(-1, 0.5, 0.5), new Vector3(2, 0.5, 
 var_dump($one->isFinite(), (new AxisAlignedBB(-INF, 0, 0, 1, 1, 1))->isFinite());
 $u = unserialize(serialize($bb));
 var_dump($u == $bb, get_class($u));
---EXPECT--
+--EXPECTF--
 bool(true)
 string(34) "AxisAlignedBB(-1, -1, -1, 2, 3, 4)"
 bool(true)
@@ -49,7 +49,7 @@ InvalidArgumentException: Invalid Facing 6
 bool(false)
 bool(true)
 bool(true)
-object(quark\math\Vector3)#6 (3) {
+object(quark\math\Vector3)#%d (3) {
   ["x"]=>
   float(0.5)
   ["y"]=>
@@ -58,7 +58,7 @@ object(quark\math\Vector3)#6 (3) {
   float(0.5)
 }
 string(32) "AxisAlignedBB(-1, 0, 0, 1, 3, 1)"
-object(quark\math\Vector3)#3 (3) {
+object(quark\math\Vector3)#%d (3) {
   ["x"]=>
   float(1)
   ["y"]=>
